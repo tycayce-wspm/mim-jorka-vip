@@ -1,0 +1,10 @@
+{
+  "name": "golden-jorka",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

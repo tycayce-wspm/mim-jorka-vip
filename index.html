@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1d3a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="Congratulations, Mim! A VIP Golden Jorka win and a $500.00 car care gift certificate from Ty." />
+    <title>Congratulations, Mim!</title>
+    <meta property="og:title" content="Golden Jorka" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="sparkle-field" aria-hidden="true"></div>
+
+    <main class="page">
+      <header class="hero-copy">
+        <p class="badge">VIP GOLDEN JORKA WINNER • MERRY CHRISTMAS</p>
+        <h1>Congratulations, Mim!</h1>
+        <p class="lede">Golden Mechanic Jorka saved the jackpot just for you.</p>
+      </header>
+
+      <figure class="vip-card">
+        <div class="vip-card-frame">
+          <img
+            src="/jorka-hero.jpg"
+            width="720"
+            height="1280"
+            alt="Golden Mechanic Jorka smiling in a green elf hat and gold-trimmed boots"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption>Golden Mechanic Jorka</figcaption>
+      </figure>
+
+      <article class="certificate" aria-labelledby="certificate-title">
+        <div class="certificate-seal" aria-hidden="true">76</div>
+        <p class="certificate-kicker">VIP Car Care Gift Certificate</p>
+        <h2 id="certificate-title">$500.00</h2>
+        <p class="certificate-toward">VIP Auto Service &amp; Care</p>
+
+        <dl class="certificate-meta">
+          <div>
+            <dt>Presented to</dt>
+            <dd>Mim</dd>
+          </div>
+          <div>
+            <dt>From</dt>
+            <dd>Ty</dd>
+          </div>
+        </dl>
+
+        <section class="redeem">
+          <p class="redeem-label">Redeemable at</p>
+          <p class="redeem-shop">Juanita Firs 76</p>
+          <p class="redeem-address">13701 100th Ave NE, Kirkland, WA 98034</p>
+          <p class="redeem-phone">
+            <a href="tel:+14258212345">(425) 821-2345</a>
+          </p>
+          <div class="redeem-actions">
+            <a class="action action-call" href="tel:+14258212345">Call the shop</a>
+            <a
+              class="action action-map"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Juanita%20Firs%2076%2C%2013701%20100th%20Ave%20NE%2C%20Kirkland%2C%20WA%2098034"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Get directions</a>
+          </div>
+        </section>
+
+        <p class="certificate-note">VIP car care on me—oil changes, maintenance, or anything you need to keep rolling smooth. Pick your day, Mim!</p>
+        <p class="certificate-fine">Good for $500 toward any service or maintenance at Juanita Firs 76 · No expiration</p>
+      </article>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
