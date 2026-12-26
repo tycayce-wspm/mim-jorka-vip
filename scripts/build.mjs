@@ -1,8 +1,9 @@
-import { readdir, readFile, stat } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, stat } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
+const dist = join(root, "dist");
 const required = [
   "index.html",
   "styles.css",
@@ -13,6 +14,15 @@ const required = [
   "og.jpg",
   "package.json"
 ];
+const staticFiles = [
+  "index.html",
+  "styles.css",
+  "app.js",
+  "jorka-hero.jpg",
+  "favicon.png",
+  "apple-touch-icon.png",
+  "og.jpg"
+];
 
 const banned = ["bammy", "whammy", "christmas day", "repair list"];
 const textExt = new Set([".html", ".css", ".js", ".mjs", ".json", ".md", ".txt", ".svg"]);
@@ -21,7 +31,7 @@ async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
-    if (entry.name === "node_modules" || entry.name === ".git") continue;
+    if (entry.name === "node_modules" || entry.name === ".git" || entry.name === "dist") continue;
     const path = join(dir, entry.name);
     if (entry.isDirectory()) files.push(...(await walk(path)));
     else files.push(path);
@@ -74,4 +84,10 @@ if (html.includes("<video") || html.includes(".mp4")) {
   throw new Error("The reveal page must not include a video.");
 }
 
-console.log("Build checks passed. Static reveal page is ready.");
+await rm(dist, { recursive: true, force: true });
+await mkdir(dist, { recursive: true });
+for (const name of staticFiles) {
+  await cp(join(root, name), join(dist, name));
+}
+
+console.log("Build checks passed. Static reveal page is ready in dist/.");
